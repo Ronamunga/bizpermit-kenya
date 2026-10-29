@@ -1,0 +1,8 @@
+# Uploaded files are only served through owner/download.php (after a login + ownership check)
+<IfModule mod_authz_core.c>
+    Require all denied
+</IfModule>
+<IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+</IfModule>

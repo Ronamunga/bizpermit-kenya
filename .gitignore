@@ -1,0 +1,9 @@
+# uploaded documents belong to users, not to the code
+uploads/*
+!uploads/.htaccess
+!uploads/index.html
+
+# editor and system junk
+.vscode/
+*.log
+Thumbs.db
