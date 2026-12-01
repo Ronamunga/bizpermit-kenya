@@ -77,9 +77,9 @@ function require_login(): void
 
 function require_role(string $role): void
 {
-    require_login();
+    require_login(); // not logged in? go to login page
     $u = current_user();
-    if ($u['role'] !== $role) {
+    if ($u['role'] !== $role) { // wrong role? go to own dashboard
         redirect(home_for_role($u['role']));
     }
 }
@@ -209,7 +209,7 @@ function generate_reminders(PDO $pdo, ?int $userId = null): void
             $msg = $r['type_name'] . ' for ' . $r['business_name'] . ' expires on ' . $d . '. Start the renewal process.';
         }
         $check->execute([$r['license_id'], $msg]);
-        if ((int) $check->fetchColumn() === 0) {
+        if ((int) $check->fetchColumn() === 0) { //has it been saved before
             $ins->execute([$r['license_id'], date('Y-m-d'), $msg]);
         }
     }

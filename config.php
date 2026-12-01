@@ -37,7 +37,7 @@ session_set_cookie_params([
     'httponly' => true,
     'samesite' => 'Lax',
 ]);
-session_start();
+session_start();// to rememeber who logged in 
 
 // ---- Database connection (PDO) ----
 try {
